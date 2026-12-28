@@ -113,3 +113,12 @@
   window.addEventListener("resize", updateUi);
   updateUi();
 })();
+
+// Only public article pages use the optional site statistics control.
+(function () {
+  if (location.hostname !== 'www.jingwei-law.com' || !location.pathname.startsWith('/articles/')) return;
+  if (document.getElementById('jw-site-stats') || document.querySelector('script[src^="/articles/site-stats.js"]')) return;
+  const control = document.createElement('script');
+  control.src = '/articles/site-stats.js?v=20261228';
+  document.head.appendChild(control);
+})();
